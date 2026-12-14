@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17120e">
+<title>Kitap — Sayfa Çevirme Denemesi</title>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<style>
+:root{--ink:#342719;--paper:#ead9b6;--paper2:#f4e8cc;--gold:#b18a50}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120e;color:#f3e8d3;font-family:Georgia,'Times New Roman',serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at center,#403022 0%,#211810 62%,#100d0a 100%)}
+#topbar{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:10px;font:12px Arial,sans-serif;letter-spacing:.12em;color:#dfc79d}
+#topbar button,#bottom button{border:1px solid #92734a;background:#33271c;color:#f5e7c9;border-radius:20px;padding:8px 13px;font-size:12px}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 16px 12px}
+#book-wrap{width:min(94vw, calc((100dvh - 88px)*1.48));height:min(calc(100dvh - 88px), 64vw);display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 18px 24px #000b)}
+#book{width:100%;height:100%;margin:auto}
+.page{background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#6b4b2618,transparent 8%,transparent 92%,#6b4b261c),repeating-linear-gradient(0deg,transparent 0 27px,#7c5a2b0b 28px)}
+.page-inner{height:100%;width:100%;position:relative;padding:7% 8%;display:flex;flex-direction:column;z-index:1}
+.page-number{margin-top:auto;text-align:center;font:11px Arial,sans-serif;letter-spacing:.2em;color:#8d7048;padding-top:12px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#967342;margin-bottom:12px}
+h1{font-size:clamp(24px,4vw,46px);font-weight:normal;line-height:1.05;margin:0 0 15px;color:#53391f}
+h2{font-size:clamp(18px,2.5vw,28px);font-weight:normal;margin:0 0 14px;color:#624326}
+p{font-size:clamp(12px,1.65vw,18px);line-height:1.55;margin:0 0 12px;text-align:justify}
+.cover{background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}
+.cover:before{inset:12px;border:1px solid #c9a66e;background:none}
+.cover .page-inner{justify-content:center;text-align:center;padding:12%}
+.cover h1{color:#f4dfb7;font-size:clamp(30px,5vw,58px);letter-spacing:.06em}
+.cover p{color:#e2c99f;text-align:center;font-size:clamp(12px,1.6vw,17px)}
+.ornament{font-size:30px;color:#c9a66e;margin:18px 0}
+.story-end{margin-top:auto;text-align:center;color:#987548;font-size:18px;letter-spacing:.4em}
+#bottom{height:40px;flex:none;display:flex;justify-content:center;align-items:center;gap:12px;font:11px Arial,sans-serif;color:#d8c29d}
+#counter{min-width:90px;text-align:center;letter-spacing:.12em}
+#hint{position:absolute;bottom:52px;left:0;right:0;text-align:center;color:#cdb58c88;font:10px Arial,sans-serif;letter-spacing:.12em;pointer-events:none}
+@media (orientation:portrait){
+ #app{width:100dvh;height:100vw;inset:0 auto auto 100vw;transform:rotate(90deg);transform-origin:top left}
+ #book-wrap{width:min(94vw, calc((100dvh - 88px)*1.48));height:min(calc(100dvh - 88px),64vw)}
+}
+@media (max-height:420px){#topbar{height:36px}#bottom{height:32px}#stage{padding:2px 10px 5px}#book-wrap{height:calc(100dvh - 76px);width:min(96vw,calc((100dvh - 76px)*1.48))}#hint{bottom:37px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="topbar"><span>✦ KİTAP DENEMESİ</span><span>10 KISA HİKÂYE</span><button id="exit">ÇIKIŞ</button></header>
+ <main id="stage"><div id="book-wrap"><div id="book">
+  <div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">✦ ❧ ✦</div><h1>KÜÇÜK<br>BİR KİTAP</h1><p>On küçük hikâye<br>ve uzaklara açılan sayfalar</p><div class="ornament">❦</div><p>Başlamak için sayfayı çevir</p></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 01 · Fenerin Bekçisi</div><h2>Denizin Unuttuğu Işık</h2><p>Kayalıkların ucundaki eski fener, yıllardır kimsenin uğramadığı bir adada duruyordu. Her gece ışığı yanar, sisin içinden geçen gemilere yol gösterirdi. Adada yaşayan yaşlı bekçi Aras, fenerin ışığını hiç söndürmemişti.</p><p>Bir akşam kapısının önünde ıslak bir mektup buldu. Zarfın üzerinde yalnızca kendi adı yazıyordu. Mektup, otuz yıl önce denizde kaybolan kardeşinden gelmişti.</p><div class="page-number">01</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Fenerin Bekçisi</div><p>“Işığı bu gece söndür,” diyordu mektupta. “Artık eve dönebiliyorum.”</p><p>Aras ufka baktı. Uzakta, karanlığın içinde küçük bir tekne belirdi. Fenerin ışığını ilk kez kapattı. Tekne kıyıya yanaştığında içinden genç bir adam indi; yüzünde, yıllardır aynada gördüğü aynı gülümseme vardı.</p><div class="story-end">❧</div><div class="page-number">02</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 02 · Saatçi</div><h2>On Üçüncü Saat</h2><p>Şehrin en dar sokağında, vitrini tozla kaplı bir saatçi dükkânı vardı. Dükkândaki bütün saatler aynı zamanı gösterirdi: on ikiyi yedi geçe. Yalnızca tezgâhın altındaki küçük cep saati çalışıyordu.</p><p>Bir gün dükkâna giren çocuk, saati eline alınca tik takların arasında kendi adını duydu. Saatçi şaşırmadı. “Bu saat,” dedi, “insanın kaybettiği bir dakikayı saklar.”</p><div class="page-number">03</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">On Üçüncü Saat</div><p>Çocuk, yıllar önce vedalaşamadan giden annesini düşündü. Saatin kapağını açtığında dükkânın içi güneş ışığıyla doldu. Bir anlığına annesinin sesi duyuldu: “Kendine iyi bak.”</p><p>Saat yeniden sustu. Çocuk dükkândan çıktığında sokaktaki bütün saatler çalışmaya başlamıştı. Saatçi ise ilk kez gülümsedi; çünkü bir dakika, ait olduğu yere dönmüştü.</p><div class="story-end">❧</div><div class="page-number">04</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 03 · Orman</div><h2>Yolunu Kaybeden Yıldız</h2><p>Bir gece gökyüzünden küçük, mavi bir yıldız düştü. Çam ağaçlarının arasına saklandı ve sabaha kadar kimsenin onu bulmamasını umdu. Fakat ormanda yaşayan tilki, yerde parlayan ışığı hemen fark etti.</p><p>“Gökyüzü çok uzakta mı?” diye sordu yıldız. Tilki başını kaldırdı. “Bazen uzak görünen şeyler, doğru yolu bulunca yakına gelir.”</p><div class="page-number">05</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Yolunu Kaybeden Yıldız</div><p>Tilki, yıldızı tepenin en yüksek noktasına taşıdı. Orada yaşlı bir baykuş kanatlarını açtı ve yıldızın ışığını göğe doğru yansıttı. Gökyüzündeki diğer yıldızlar birer birer parlamaya başladı.</p><p>Küçük yıldız yükselirken ormana son kez baktı. O günden sonra her gece aynı ağacın üzerinde biraz daha parlak görünürdü. Tilki de artık karanlıktan korkmazdı.</p><div class="story-end">❧</div><div class="page-number">06</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 04 · Tren</div><h2>Son İstasyon</h2><p>Gece yarısı kalkan trenin biletinde varış yeri yazmıyordu. Yolcuların hepsi sessizdi; pencerelerin dışında şehirler değil, insanların unutmak istediği anılar akıp geçiyordu.</p><p>Genç kadın, koltuğunda bulduğu eski fotoğrafı çevirdi. Arka yüzünde çocukken verdiği bir söz vardı: “Bir gün korkmadan başlayacağım.”</p><div class="page-number">07</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Son İstasyon</div><p>Tren yavaşladı ve kapılar açıldı. Dışarıda ne tabelası ne de peronu olan küçük bir istasyon vardı. Kadın indiğinde tren arkasından sessizce uzaklaştı.</p><p>İstasyonun ötesinde yepyeni bir sabah doğuyordu. Kadın fotoğrafı cebine koydu ve ilk adımını attı. Bilet artık boştu; çünkü yolculuğun geri kalanını kendisi seçecekti.</p><div class="story-end">❧</div><div class="page-number">08</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 05 · Bahçe</div><h2>Cam Kavanozdaki Yaz</h2><p>Elif, büyükannesinin tavan arasında üzerinde “Temmuz” yazan bir kavanoz buldu. Kapağını açınca içinden sıcak bir rüzgâr, deniz kokusu ve uzaktan gelen çocuk kahkahaları yükseldi.</p><p>Kavanozun içinde küçük bir kâğıt vardı: “Bunu kış geldiğinde aç.” Elif o an, büyükannesinin neden her yaz aynı kavanozu hazırladığını anladı.</p><div class="page-number">09</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Cam Kavanozdaki Yaz</div><p>Her yıl bir yaz gününü saklamıştı. Elif kavanozu kapatıp pencerenin önüne koydu. Dışarıda kar yağıyordu ama odanın içinde güneş varmış gibi hissetti.</p><p>Ertesi sabah boş bir kavanoz aldı ve üzerine “Bugün” yazdı. Çünkü bazı güzel anlar saklanmak için değil, yeniden yaşanmak için biriktirilirdi.</p><div class="story-end">❧</div><div class="page-number">10</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 06 · Kütüphane</div><h2>Hiç Yazılmamış Kitap</h2><p>Eski kütüphanenin en üst rafında, kapağı bembeyaz bir kitap duruyordu. İçinde tek bir harf bile yoktu. Kütüphaneci, kitabın yalnızca onu gerçekten okumak isteyenlere açıldığını söylerdi.</p><p>Bir akşam küçük Deniz kitabı eve götürdü. İlk sayfaya dokunduğunda kâğıdın üzerinde ince bir cümle belirdi: “Bir hikâye, onu anlatmaya cesaret edenle başlar.”</p><div class="page-number">11</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Hiç Yazılmamış Kitap</div><p>Deniz kalemini aldı ve kendi macerasını yazmaya başladı. Yazdığı her satırda sayfalar çoğaldı; anlattığı her iyilikte kitabın kenarına küçük bir yıldız çizildi.</p><p>Yıllar sonra kütüphaneci kitabı rafa geri koydu. Artık kapağında Deniz'in adı vardı. Kitap hâlâ bitmemişti; çünkü bazı hikâyeler, anlatıcısı yaşadığı sürece devam eder.</p><div class="story-end">❧</div><div class="page-number">12</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 07 · Ada</div><h2>Haritasız Ada</h2><p>Denizci Mira, pusulasının dönmeyi bıraktığı bir sabah sislerin arasından bir ada gördü. Kıyıya çıktığında kumların üzerinde ayak izleri vardı ama adada başka kimse görünmüyordu.</p><p>Ormanın içinde, dallara asılmış yüzlerce küçük zil buldu. Rüzgâr estiğinde ziller aynı melodiyi çalıyordu. Mira melodiyi takip ederek taş bir kapıya ulaştı.</p><div class="page-number">13</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Haritasız Ada</div><p>Kapının ardında denize bakan boş bir oda vardı. Duvarında tek cümle yazıyordu: “Aradığın yer, dönmekten korkmadığın yerdir.” Mira o an yıllardır kaçtığı evini düşündü.</p><p>Ertesi gün gemisine döndü. Pusula yeniden kuzeyi gösteriyordu. Mira rotasını değiştirdi ve uzun zamandır görmediği kıyıya doğru yelken açtı.</p><div class="story-end">❧</div><div class="page-number">14</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 08 · Müzik</div><h2>Yağmurun Şarkısı</h2><p>Kasabada yağmur üç yıldır yağmıyordu. Dereler kurumuş, bahçeler solmuştu. Bir gün meydandaki eski piyanonun başına bir kız oturdu ve hiç bilmediği bir ezgiyi çalmaya başladı.</p><p>İlk notayla birlikte tek bir damla düştü. İkinci notada taş sokaklar ıslandı. Kız çalmayı sürdürdükçe bulutlar kasabanın üzerinde toplandı.</p><div class="page-number">15</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Yağmurun Şarkısı</div><p>İnsanlar pencerelerini açtı. Çocuklar sokaklara koştu. Fakat kız son notayı çaldığında piyano sustu ve yağmur da dindi.</p><p>Kasabalılar ona nasıl yaptığını sordu. Kız omuz silkti: “Ben yalnızca yağmurun hatırladığı şarkıyı çaldım.” O günden sonra meydandaki piyano hiç yalnız kalmadı.</p><div class="story-end">❧</div><div class="page-number">16</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 09 · Dağ</div><h2>Dağın Kalbindeki Kapı</h2><p>Bir dağ köyünde yaşayan taş ustası, her gece kayanın içinden gelen üç vuruş duyardı. Bir sabah sesin geldiği yere gitti ve yosunların ardında eski bir kapı buldu.</p><p>Kapının üzerinde anahtar deliği yoktu. Yalnızca avuç içi büyüklüğünde bir boşluk vardı. Usta elini koyduğunda taş ısındı ve kapı ağır ağır açıldı.</p><div class="page-number">17</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Dağın Kalbindeki Kapı</div><p>İçeride altın ya da mücevher yoktu. Duvarlarda köyün geçmişinden sahneler, unutulmuş yüzler ve söylenmemiş şarkılar vardı. Dağ, insanların anılarını saklıyordu.</p><p>Usta köye döndüğünde herkesi çağırdı. O günden sonra köylüler hikâyelerini birbirine anlatmaya başladı. Dağın kapısı bir daha kapanmadı.</p><div class="story-end">❧</div><div class="page-number">18</div></div></div>
+
+  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 10 · Küçük Mucize</div><h2>Bir Avuç Işık</h2><p>Kışın en soğuk gününde, küçük bir çocuk kaldırımda titreyen bir ateş böceği buldu. Onu avucuna aldı ve cebindeki mendile sardı. Böcek çok zayıftı; ışığı neredeyse görünmüyordu.</p><p>Çocuk eve koştu, sobanın yanına küçük bir kutu koydu. Her gün ona su taşıdı, pencerenin önünde güneşi bekledi. Günler geçtikçe böceğin ışığı güçlendi.</p><div class="page-number">19</div></div></div>
+  <div class="page"><div class="page-inner"><div class="kicker">Bir Avuç Işık</div><p>Bahar geldiğinde çocuk kutuyu bahçeye çıkardı. Ateş böceği havalandı ve çocuğun başının çevresinde bir kez döndü. Ardından çiçeklerin arasına karıştı.</p><p>O gece bahçede yüzlerce küçük ışık belirdi. Çocuk pencereye oturup onları izledi. Bir iyiliğin ne kadar uzağa gidebileceğini ilk kez o zaman anladı.</p><div class="story-end">❧</div><div class="page-number">20</div></div></div>
+
+  <div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">❦</div><h1>SON DEĞİL</h1><p>Her kapanan kitap,<br>başka bir hikâyeye yer açar.</p><div class="ornament">✦</div></div></div>
+ </div></div><div id="hint">SAYFANIN KÖŞESİNİ SÜRÜKLEYEREK ÇEVİR</div></main>
+ <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 22</span><button id="next">SONRAKİ →</button></footer>
+</div>
+<script>
+const exitBtn=document.getElementById('exit');
+async function enterLandscape(){
+ try{
+  if(!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+ }catch(e){}
+ try{if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');}catch(e){}
+}
+enterLandscape();
+document.addEventListener('click',()=>{if(!document.fullscreenElement)enterLandscape();},{once:true});
+let flip;
+function startBook(){
+ const root=document.getElementById('book');
+ flip=new St.PageFlip(root,{
+  width:560,height:390,size:'stretch',
+  minWidth:260,maxWidth:1400,minHeight:190,maxHeight:1000,
+  drawShadow:true,flippingTime:850,usePortrait:false,
+  startPage:0,autoSize:true,maxShadowOpacity:.55,
+  showCover:true,mobileScrollSupport:false,
+  swipeDistance:25,useMouseEvents:true
+ });
+ flip.loadFromHTML(document.querySelectorAll('.page'));
+ const update=()=>{document.getElementById('counter').textContent=(flip.getCurrentPageIndex()+1)+' / '+flip.getPageCount();};
+ flip.on('flip',update);flip.on('init',update);update();
+ document.getElementById('prev').addEventListener('click',()=>flip.flipPrev());
+ document.getElementById('next').addEventListener('click',()=>flip.flipNext());
+}
+window.addEventListener('load',()=>setTimeout(startBook,120));
+exitBtn.addEventListener('click',async()=>{
+ try{if(screen.orientation && screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+ try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){}
+});
+document.addEventListener('keydown',e=>{if(!flip)return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='Escape')exitBtn.click();});
+</script>
+</body>
+</html>
