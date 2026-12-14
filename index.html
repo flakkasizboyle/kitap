@@ -19,16 +19,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120e;col
 #book{width:100%;height:100%;margin:auto}
 #rotate-message{display:none;text-align:center;max-width:280px;padding:22px;color:#dfc79d;font:14px/1.6 Arial,sans-serif;border:1px solid #92734a;border-radius:14px;background:#33271c}
 .page{background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
-.page:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#6b4b2618,transparent 8%,transparent 92%,#6b4b261c),repeating-linear-gradient(0deg,transparent 0 27px,#7c5a2b0b 28px)}
-.page-inner{height:100%;width:100%;position:relative;padding:5.5% 7%;display:flex;flex-direction:column;z-index:1;overflow:hidden;background:var(--paper)}
+
+.page-inner{height:100%;width:100%;position:relative;padding:5.5% 7%;display:flex;flex-direction:column;z-index:1;overflow:hidden;background:linear-gradient(90deg,#6b4b2618,transparent 8%,transparent 92%,#6b4b261c),repeating-linear-gradient(0deg,transparent 0 27px,#7c5a2b0b 28px),var(--paper)}
 .page-number{margin-top:auto;text-align:center;font:11px Arial,sans-serif;letter-spacing:.2em;color:#8d7048;padding-top:12px}
 .kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#967342;margin-bottom:12px}
 h1{font-size:clamp(24px,4vw,46px);font-weight:normal;line-height:1.05;margin:0 0 15px;color:#53391f}
 h2{font-size:clamp(17px,2.15vw,25px);font-weight:normal;margin:0 0 10px;color:#624326;line-height:1.08}
 p{font-size:clamp(11px,1.35vw,15px);line-height:1.38;margin:0 0 8px;text-align:left}
 .cover{background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}
-.cover:before{inset:12px;border:1px solid #c9a66e;background:none}
-.cover .page-inner{justify-content:center;text-align:center;padding:12%;background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}
+
+.cover .page-inner{justify-content:center;text-align:center;padding:12%;background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}.cover .page-inner:after{content:"";position:absolute;inset:12px;border:1px solid #c9a66e;pointer-events:none}
 .cover h1{color:#f4dfb7;font-size:clamp(30px,5vw,58px);letter-spacing:.06em}
 .cover p{color:#e2c99f;text-align:center;font-size:clamp(12px,1.6vw,17px)}
 .ornament{font-size:30px;color:#c9a66e;margin:18px 0}
