@@ -18,9 +18,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120e;col
 #book-wrap{width:min(96vw, calc((100dvh - 88px)*2.87));aspect-ratio:1120 / 390;height:auto;max-height:calc(100dvh - 88px);display:flex;align-items:center;justify-content:center;position:relative;flex:none;box-shadow:0 18px 24px #0008}
 #book{width:100%;height:100%;margin:auto}
 #rotate-message{display:none;text-align:center;max-width:280px;padding:22px;color:#dfc79d;font:14px/1.6 Arial,sans-serif;border:1px solid #92734a;border-radius:14px;background:#33271c}
-.page{background:url('kitapsayfasi.png') center center / 100% 100% no-repeat;color:var(--ink);overflow:hidden;position:relative}
+.page{background:transparent;color:var(--ink);overflow:hidden;position:relative}
 
-.page-inner{height:100%;width:100%;position:relative;padding:5.5% 7%;display:flex;flex-direction:column;z-index:1;overflow:hidden;container-type:size;background:transparent}
+.page-inner{height:100%;width:100%;position:relative;padding:5.5% 7%;display:flex;flex-direction:column;z-index:1;overflow:hidden;container-type:size;background:url('kitapsayfasi.png') center center / 100% 100% no-repeat}
 .page-number{margin-top:auto;text-align:center;font:1.95cqw Arial,sans-serif;letter-spacing:.2em;color:#8d7048;padding-top:2.1cqw}
 .kicker{font:1.8cqw Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#967342;margin-bottom:2.1cqw}
 h1{font-size:8.2cqw;font-weight:normal;line-height:1.05;margin:0 0 2.7cqw;color:#53391f}
@@ -90,7 +90,7 @@ p{font-size:2.65cqw;line-height:1.38;margin:0 0 1.45cqw;text-align:left}
 
   <div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">❦</div><h1>SON DEĞİL</h1><p>Her kapanan kitap,<br>başka bir hikâyeye yer açar.</p><div class="ornament">✦</div></div></div>
  </div></div><div id="hint">SAYFANIN KÖŞESİNİ SÜRÜKLEYEREK ÇEVİR</div></main>
- <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 22</span><button id="next">SONRAKİ →</button><span id="version">v8</span></footer>
+ <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 22</span><button id="next">SONRAKİ →</button><span id="version">v9</span></footer>
 </div>
 <script type="module">
 import { PageFlip } from "https://esm.run/@gullabs/flipbook-core@3.2.2";
@@ -139,7 +139,7 @@ function startBook(){
    pointerInput:['mouse','touch','pen'],
    foldCornerOnHover:true,
    flipOnClick:'anywhere',
-   pageBackground:'#ead9b6'
+   pageBackground:'transparent'
   });
   const updateCounter=()=>{
    document.getElementById('counter').textContent=(flip.getCurrentPageIndex()+1)+' / '+flip.getPageCount();
