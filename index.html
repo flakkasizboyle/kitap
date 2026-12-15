@@ -28,7 +28,7 @@ h2{font-size:4.45cqw;font-weight:normal;margin:0 0 1.8cqw;color:#624326;line-hei
 p{font-size:2.65cqw;line-height:1.38;margin:0 0 1.45cqw;text-align:left}
 .cover{background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:1cqw double #b18a50}
 
-.cover .page-inner{justify-content:center;text-align:center;padding:12%;background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}.cover .page-inner:after{content:"";position:absolute;inset:12px;border:1px solid #c9a66e;pointer-events:none}
+.cover .page-inner{justify-content:center;text-align:center;padding:12%;background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}.cover .page-inner:after{content:"";position:absolute;inset:12px;border:1px solid #c9a66e;pointer-events:none}.illustrated-cover .page-inner{display:block;padding:0;border:0;background:none}.illustrated-cover .page-inner:after{display:none}.illustrated-cover .page-inner img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 .cover h1{color:#f4dfb7;font-size:8.5cqw;letter-spacing:.06em}
 .cover p{color:#e2c99f;text-align:center;font-size:2.9cqw}
 .ornament{font-size:5.4cqw;color:#c9a66e;margin:3.2cqw 0}
@@ -59,7 +59,7 @@ p{font-size:2.65cqw;line-height:1.38;margin:0 0 1.45cqw;text-align:left}
 <div id="app">
  <header id="topbar"><span>✦ İKİ ŞEHRİN ARASINDA</span><button id="fullscreen">⛶ YATAY TAM EKRAN</button><button id="exit">ÇIKIŞ</button></header>
  <main id="stage"><div id="rotate-message">Kitabı rahatça okuyabilmek için<br><strong>YATAY TAM EKRAN</strong> düğmesine bas.</div><div id="book-wrap"><div id="book">
-<div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">✦ ❧ ✦</div><h1>İKİ ŞEHRİN<br>ARASINDA</h1><p>Bir yolculuk, iki gezgin<br>ve yolda biriken hikâyeler</p><div class="ornament">❦</div><p>Başlamak için sayfayı çevir</p></div></div>
+<div class="page cover illustrated-cover" data-density="hard"><div class="page-inner"><img src="kapak.png" alt="İki Şehrin Arasında — ön kapak" draggable="false"></div></div>
   <div class="page illustrated-page"><div class="page-inner"><img src="1.png" alt="İki Şehrin Arasında — 1. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
   <div class="page illustrated-page"><div class="page-inner"><img src="2.png" alt="İki Şehrin Arasında — 2. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
   <div class="page illustrated-page"><div class="page-inner"><img src="3.png" alt="İki Şehrin Arasında — 3. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
@@ -85,9 +85,9 @@ p{font-size:2.65cqw;line-height:1.38;margin:0 0 1.45cqw;text-align:left}
   <div class="page illustrated-page"><div class="page-inner"><img src="23.png" alt="İki Şehrin Arasında — 23. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
   <div class="page illustrated-page"><div class="page-inner"><img src="24.png" alt="İki Şehrin Arasında — 24. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
 
-  <div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">❦</div><h1>SON DEĞİL</h1><p>Her kapanan kitap,<br>başka bir hikâyeye yer açar.</p><div class="ornament">✦</div></div></div>
+  <div class="page cover illustrated-cover" data-density="hard"><div class="page-inner"><img src="arkakapak.png" alt="İki Şehrin Arasında — arka kapak" draggable="false"></div></div>
  </div></div><div id="hint">SAYFANIN KÖŞESİNİ SÜRÜKLEYEREK ÇEVİR</div></main>
- <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 26</span><button id="next">SONRAKİ →</button><span id="version">v11</span></footer>
+ <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 26</span><button id="next">SONRAKİ →</button><span id="version">v12</span></footer>
 </div>
 <script type="module">
 import { PageFlip } from "https://esm.run/@gullabs/flipbook-core@3.2.2";
