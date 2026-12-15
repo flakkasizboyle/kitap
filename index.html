@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#17120e">
-<title>Kitap — Sayfa Çevirme Denemesi</title>
+<title>İki Şehrin Arasında — Masal Kitabı</title>
 <!-- @gullabs/flipbook-core 3.2.2; MPL-2.0; https://github.com/gul-labs/flipbook -->
 <style>
 :root{--ink:#342719;--paper:#ead9b6;--paper2:#f4e8cc;--gold:#b18a50}
@@ -50,47 +50,42 @@ p{font-size:2.65cqw;line-height:1.38;margin:0 0 1.45cqw;text-align:left}
 @media (orientation:landscape){
  #rotate-message{display:none}
 }
+
+.illustrated-page .page-inner{padding:0;background:none;display:block;overflow:hidden}
+.illustrated-page .page-inner img{display:block;width:100%;height:100%;object-fit:fill;border:0;margin:0;padding:0;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
 <div id="app">
- <header id="topbar"><span>✦ KÜÇÜK KİTAP</span><button id="fullscreen">⛶ YATAY TAM EKRAN</button><button id="exit">ÇIKIŞ</button></header>
+ <header id="topbar"><span>✦ İKİ ŞEHRİN ARASINDA</span><button id="fullscreen">⛶ YATAY TAM EKRAN</button><button id="exit">ÇIKIŞ</button></header>
  <main id="stage"><div id="rotate-message">Kitabı rahatça okuyabilmek için<br><strong>YATAY TAM EKRAN</strong> düğmesine bas.</div><div id="book-wrap"><div id="book">
-  <div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">✦ ❧ ✦</div><h1>KÜÇÜK<br>BİR KİTAP</h1><p>On küçük hikâye<br>ve uzaklara açılan sayfalar</p><div class="ornament">❦</div><p>Başlamak için sayfayı çevir</p></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 01 · Fenerin Bekçisi</div><h2>Denizin Unuttuğu Işık</h2><p>Kayalıkların ucundaki eski fener, yıllardır kimsenin uğramadığı bir adada duruyordu. Her gece ışığı yanar, sisin içinden geçen gemilere yol gösterirdi. Adada yaşayan yaşlı bekçi Aras, fenerin ışığını hiç söndürmemişti.</p><p>Bir akşam kapısının önünde ıslak bir mektup buldu. Zarfın üzerinde yalnızca kendi adı yazıyordu. Mektup, otuz yıl önce denizde kaybolan kardeşinden gelmişti.</p><div class="page-number">01</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Fenerin Bekçisi</div><p>“Işığı bu gece söndür,” diyordu mektupta. “Artık eve dönebiliyorum.”</p><p>Aras ufka baktı. Uzakta, karanlığın içinde küçük bir tekne belirdi. Fenerin ışığını ilk kez kapattı. Tekne kıyıya yanaştığında içinden genç bir adam indi; yüzünde, yıllardır aynada gördüğü aynı gülümseme vardı.</p><div class="story-end">❧</div><div class="page-number">02</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 02 · Saatçi</div><h2>On Üçüncü Saat</h2><p>Şehrin en dar sokağında, vitrini tozla kaplı bir saatçi dükkânı vardı. Dükkândaki bütün saatler aynı zamanı gösterirdi: on ikiyi yedi geçe. Yalnızca tezgâhın altındaki küçük cep saati çalışıyordu.</p><p>Bir gün dükkâna giren çocuk, saati eline alınca tik takların arasında kendi adını duydu. Saatçi şaşırmadı. “Bu saat,” dedi, “insanın kaybettiği bir dakikayı saklar.”</p><div class="page-number">03</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">On Üçüncü Saat</div><p>Çocuk, yıllar önce vedalaşamadan giden annesini düşündü. Saatin kapağını açtığında dükkânın içi güneş ışığıyla doldu. Bir anlığına annesinin sesi duyuldu: “Kendine iyi bak.”</p><p>Saat yeniden sustu. Çocuk dükkândan çıktığında sokaktaki bütün saatler çalışmaya başlamıştı. Saatçi ise ilk kez gülümsedi; çünkü bir dakika, ait olduğu yere dönmüştü.</p><div class="story-end">❧</div><div class="page-number">04</div><div class="test-image-overlay"><img src="deneme.png" alt="Deneme şeffaf görseli"></div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 03 · Orman</div><h2>Yolunu Kaybeden Yıldız</h2><p>Bir gece gökyüzünden küçük, mavi bir yıldız düştü. Çam ağaçlarının arasına saklandı ve sabaha kadar kimsenin onu bulmamasını umdu. Fakat ormanda yaşayan tilki, yerde parlayan ışığı hemen fark etti.</p><p>“Gökyüzü çok uzakta mı?” diye sordu yıldız. Tilki başını kaldırdı. “Bazen uzak görünen şeyler, doğru yolu bulunca yakına gelir.”</p><div class="page-number">05</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Yolunu Kaybeden Yıldız</div><p>Tilki, yıldızı tepenin en yüksek noktasına taşıdı. Orada yaşlı bir baykuş kanatlarını açtı ve yıldızın ışığını göğe doğru yansıttı. Gökyüzündeki diğer yıldızlar birer birer parlamaya başladı.</p><p>Küçük yıldız yükselirken ormana son kez baktı. O günden sonra her gece aynı ağacın üzerinde biraz daha parlak görünürdü. Tilki de artık karanlıktan korkmazdı.</p><div class="story-end">❧</div><div class="page-number">06</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 04 · Tren</div><h2>Son İstasyon</h2><p>Gece yarısı kalkan trenin biletinde varış yeri yazmıyordu. Yolcuların hepsi sessizdi; pencerelerin dışında şehirler değil, insanların unutmak istediği anılar akıp geçiyordu.</p><p>Genç kadın, koltuğunda bulduğu eski fotoğrafı çevirdi. Arka yüzünde çocukken verdiği bir söz vardı: “Bir gün korkmadan başlayacağım.”</p><div class="page-number">07</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Son İstasyon</div><p>Tren yavaşladı ve kapılar açıldı. Dışarıda ne tabelası ne de peronu olan küçük bir istasyon vardı. Kadın indiğinde tren arkasından sessizce uzaklaştı.</p><p>İstasyonun ötesinde yepyeni bir sabah doğuyordu. Kadın fotoğrafı cebine koydu ve ilk adımını attı. Bilet artık boştu; çünkü yolculuğun geri kalanını kendisi seçecekti.</p><div class="story-end">❧</div><div class="page-number">08</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 05 · Bahçe</div><h2>Cam Kavanozdaki Yaz</h2><p>Elif, büyükannesinin tavan arasında üzerinde “Temmuz” yazan bir kavanoz buldu. Kapağını açınca içinden sıcak bir rüzgâr, deniz kokusu ve uzaktan gelen çocuk kahkahaları yükseldi.</p><p>Kavanozun içinde küçük bir kâğıt vardı: “Bunu kış geldiğinde aç.” Elif o an, büyükannesinin neden her yaz aynı kavanozu hazırladığını anladı.</p><div class="page-number">09</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Cam Kavanozdaki Yaz</div><p>Her yıl bir yaz gününü saklamıştı. Elif kavanozu kapatıp pencerenin önüne koydu. Dışarıda kar yağıyordu ama odanın içinde güneş varmış gibi hissetti.</p><p>Ertesi sabah boş bir kavanoz aldı ve üzerine “Bugün” yazdı. Çünkü bazı güzel anlar saklanmak için değil, yeniden yaşanmak için biriktirilirdi.</p><div class="story-end">❧</div><div class="page-number">10</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 06 · Kütüphane</div><h2>Hiç Yazılmamış Kitap</h2><p>Eski kütüphanenin en üst rafında, kapağı bembeyaz bir kitap duruyordu. İçinde tek bir harf bile yoktu. Kütüphaneci, kitabın yalnızca onu gerçekten okumak isteyenlere açıldığını söylerdi.</p><p>Bir akşam küçük Deniz kitabı eve götürdü. İlk sayfaya dokunduğunda kâğıdın üzerinde ince bir cümle belirdi: “Bir hikâye, onu anlatmaya cesaret edenle başlar.”</p><div class="page-number">11</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Hiç Yazılmamış Kitap</div><p>Deniz kalemini aldı ve kendi macerasını yazmaya başladı. Yazdığı her satırda sayfalar çoğaldı; anlattığı her iyilikte kitabın kenarına küçük bir yıldız çizildi.</p><p>Yıllar sonra kütüphaneci kitabı rafa geri koydu. Artık kapağında Deniz'in adı vardı. Kitap hâlâ bitmemişti; çünkü bazı hikâyeler, anlatıcısı yaşadığı sürece devam eder.</p><div class="story-end">❧</div><div class="page-number">12</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 07 · Ada</div><h2>Haritasız Ada</h2><p>Denizci Mira, pusulasının dönmeyi bıraktığı bir sabah sislerin arasından bir ada gördü. Kıyıya çıktığında kumların üzerinde ayak izleri vardı ama adada başka kimse görünmüyordu.</p><p>Ormanın içinde, dallara asılmış yüzlerce küçük zil buldu. Rüzgâr estiğinde ziller aynı melodiyi çalıyordu. Mira melodiyi takip ederek taş bir kapıya ulaştı.</p><div class="page-number">13</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Haritasız Ada</div><p>Kapının ardında denize bakan boş bir oda vardı. Duvarında tek cümle yazıyordu: “Aradığın yer, dönmekten korkmadığın yerdir.” Mira o an yıllardır kaçtığı evini düşündü.</p><p>Ertesi gün gemisine döndü. Pusula yeniden kuzeyi gösteriyordu. Mira rotasını değiştirdi ve uzun zamandır görmediği kıyıya doğru yelken açtı.</p><div class="story-end">❧</div><div class="page-number">14</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 08 · Müzik</div><h2>Yağmurun Şarkısı</h2><p>Kasabada yağmur üç yıldır yağmıyordu. Dereler kurumuş, bahçeler solmuştu. Bir gün meydandaki eski piyanonun başına bir kız oturdu ve hiç bilmediği bir ezgiyi çalmaya başladı.</p><p>İlk notayla birlikte tek bir damla düştü. İkinci notada taş sokaklar ıslandı. Kız çalmayı sürdürdükçe bulutlar kasabanın üzerinde toplandı.</p><div class="page-number">15</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Yağmurun Şarkısı</div><p>İnsanlar pencerelerini açtı. Çocuklar sokaklara koştu. Fakat kız son notayı çaldığında piyano sustu ve yağmur da dindi.</p><p>Kasabalılar ona nasıl yaptığını sordu. Kız omuz silkti: “Ben yalnızca yağmurun hatırladığı şarkıyı çaldım.” O günden sonra meydandaki piyano hiç yalnız kalmadı.</p><div class="story-end">❧</div><div class="page-number">16</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 09 · Dağ</div><h2>Dağın Kalbindeki Kapı</h2><p>Bir dağ köyünde yaşayan taş ustası, her gece kayanın içinden gelen üç vuruş duyardı. Bir sabah sesin geldiği yere gitti ve yosunların ardında eski bir kapı buldu.</p><p>Kapının üzerinde anahtar deliği yoktu. Yalnızca avuç içi büyüklüğünde bir boşluk vardı. Usta elini koyduğunda taş ısındı ve kapı ağır ağır açıldı.</p><div class="page-number">17</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Dağın Kalbindeki Kapı</div><p>İçeride altın ya da mücevher yoktu. Duvarlarda köyün geçmişinden sahneler, unutulmuş yüzler ve söylenmemiş şarkılar vardı. Dağ, insanların anılarını saklıyordu.</p><p>Usta köye döndüğünde herkesi çağırdı. O günden sonra köylüler hikâyelerini birbirine anlatmaya başladı. Dağın kapısı bir daha kapanmadı.</p><div class="story-end">❧</div><div class="page-number">18</div></div></div>
-
-  <div class="page"><div class="page-inner"><div class="kicker">Hikâye 10 · Küçük Mucize</div><h2>Bir Avuç Işık</h2><p>Kışın en soğuk gününde, küçük bir çocuk kaldırımda titreyen bir ateş böceği buldu. Onu avucuna aldı ve cebindeki mendile sardı. Böcek çok zayıftı; ışığı neredeyse görünmüyordu.</p><p>Çocuk eve koştu, sobanın yanına küçük bir kutu koydu. Her gün ona su taşıdı, pencerenin önünde güneşi bekledi. Günler geçtikçe böceğin ışığı güçlendi.</p><div class="page-number">19</div></div></div>
-  <div class="page"><div class="page-inner"><div class="kicker">Bir Avuç Işık</div><p>Bahar geldiğinde çocuk kutuyu bahçeye çıkardı. Ateş böceği havalandı ve çocuğun başının çevresinde bir kez döndü. Ardından çiçeklerin arasına karıştı.</p><p>O gece bahçede yüzlerce küçük ışık belirdi. Çocuk pencereye oturup onları izledi. Bir iyiliğin ne kadar uzağa gidebileceğini ilk kez o zaman anladı.</p><div class="story-end">❧</div><div class="page-number">20</div></div></div>
-
+<div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">✦ ❧ ✦</div><h1>İKİ ŞEHRİN<br>ARASINDA</h1><p>Bir yolculuk, iki gezgin<br>ve yolda biriken hikâyeler</p><div class="ornament">❦</div><p>Başlamak için sayfayı çevir</p></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="1.png" alt="İki Şehrin Arasında — 1. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="2.png" alt="İki Şehrin Arasında — 2. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="3.png" alt="İki Şehrin Arasında — 3. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="4.png" alt="İki Şehrin Arasında — 4. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="5.png" alt="İki Şehrin Arasında — 5. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="6.png" alt="İki Şehrin Arasında — 6. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="7.png" alt="İki Şehrin Arasında — 7. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="8.png" alt="İki Şehrin Arasında — 8. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="9.png" alt="İki Şehrin Arasında — 9. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="10.png" alt="İki Şehrin Arasında — 10. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="11.png" alt="İki Şehrin Arasında — 11. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="12.png" alt="İki Şehrin Arasında — 12. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="13.png" alt="İki Şehrin Arasında — 13. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="14.png" alt="İki Şehrin Arasında — 14. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="15.png" alt="İki Şehrin Arasında — 15. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="16.png" alt="İki Şehrin Arasında — 16. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="17.png" alt="İki Şehrin Arasında — 17. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="18.png" alt="İki Şehrin Arasında — 18. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="19.png" alt="İki Şehrin Arasında — 19. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="20.png" alt="İki Şehrin Arasında — 20. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="21.png" alt="İki Şehrin Arasında — 21. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="22.png" alt="İki Şehrin Arasında — 22. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
+  <div class="page illustrated-page"><div class="page-inner"><img src="23.png" alt="İki Şehrin Arasında — 23. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
   <div class="page cover" data-density="hard"><div class="page-inner"><div class="ornament">❦</div><h1>SON DEĞİL</h1><p>Her kapanan kitap,<br>başka bir hikâyeye yer açar.</p><div class="ornament">✦</div></div></div>
  </div></div><div id="hint">SAYFANIN KÖŞESİNİ SÜRÜKLEYEREK ÇEVİR</div></main>
- <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 22</span><button id="next">SONRAKİ →</button><span id="version">v9</span></footer>
+ <footer id="bottom"><button id="prev">← ÖNCEKİ</button><span id="counter">1 / 25</span><button id="next">SONRAKİ →</button><span id="version">v10</span></footer>
 </div>
 <script type="module">
 import { PageFlip } from "https://esm.run/@gullabs/flipbook-core@3.2.2";
