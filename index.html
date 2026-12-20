@@ -117,7 +117,9 @@ async function startBook(){
 
   const flip=new PageFlip(root,{
    width:560,height:780,
-   sizing:'stretch',
+   sizing:'responsive',
+   minWidth:280,maxWidth:1200,
+   minHeight:390,maxHeight:1800,
    drawShadow:true,flippingTime:850,
    usePortrait:true,initialPage:0,autoSize:true,
    maxShadowOpacity:.42,hardCovers:true,
