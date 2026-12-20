@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#17120e">
 <title>Küçük Prens — Kitap</title>
-<!-- Sürüm v16 | Dikey telefon görünümü, tek PDF sayfası ve dokunmatik sayfa çevirme -->
+<!-- Sürüm v17 | Mobil bellek optimizasyonu, tek sayfa dikey görünüm -->
 <style>
 :root{--ink:#342719;--paper:#fff;--gold:#c39a5b}
 *{box-sizing:border-box}
@@ -80,23 +80,33 @@ function makePage(dataUrl,index,total){
 
 async function startBook(){
  try{
-  const pdf=await pdfjsLib.getDocument({url:'kucuk_prens.pdf'}).promise;
+  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(max-width: 700px)').matches;
+  const maxSide=isMobile?1100:1600;
+  const maxPixels=isMobile?1300000:3000000;
+  const maxScale=isMobile?1.25:1.8;
+  const pdf=await pdfjsLib.getDocument({url:'kucuk_prens.pdf',useSystemFonts:true}).promise;
   const pages=[];
+  const objectUrls=[];
   for(let i=1;i<=pdf.numPages;i++){
-   loading.innerHTML='Küçük Prens hazırlanıyor…<small>'+i+' / '+pdf.numPages+' sayfa işlendi</small>';
+   loading.innerHTML='Küçük Prens hazırlanıyor…<small>'+i+' / '+pdf.numPages+' sayfa hazırlanıyor</small>';
    const pdfPage=await pdf.getPage(i);
    const base=pdfPage.getViewport({scale:1});
-   const scale=Math.min(2.2,1500/base.width,1800/base.height);
+   const pixelScale=Math.sqrt(maxPixels/(base.width*base.height));
+   const scale=Math.max(0.5,Math.min(maxScale,maxSide/base.width,maxSide/base.height,pixelScale));
    const viewport=pdfPage.getViewport({scale});
    const canvas=document.createElement('canvas');
    canvas.width=Math.ceil(viewport.width);
    canvas.height=Math.ceil(viewport.height);
    const ctx=canvas.getContext('2d',{alpha:false});
+   if(!ctx) throw new Error('Bu cihaz sayfa çizimi için canvas belleği ayıramadı.');
    ctx.fillStyle='#ffffff';
    ctx.fillRect(0,0,canvas.width,canvas.height);
    await pdfPage.render({canvasContext:ctx,viewport}).promise;
-   pages.push(canvas.toDataURL('image/jpeg',0.94));
-   canvas.width=1;canvas.height=1;
+   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Sayfa görseli oluşturulamadı.')),'image/jpeg',isMobile?0.78:0.86));
+   const pageUrl=URL.createObjectURL(blob);
+   objectUrls.push(pageUrl);
+   pages.push(pageUrl);
+   canvas.width=0;canvas.height=0;
    pdfPage.cleanup();
   }
 
@@ -123,7 +133,7 @@ async function startBook(){
   });
  }catch(error){
   console.error('PDF kitap yüklenemedi:',error);
-  loading.textContent='Kitap yüklenemedi. Sayfayı yenileyip tekrar deneyebilirsin.';
+  loading.innerHTML='Kitap yüklenemedi.<small>'+String(error && error.message ? error.message : error).replace(/[<>]/g,'')+'</small>';
  }
 }
 startBook();
