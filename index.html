@@ -4,130 +4,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#17120e">
-<title>İki Şehrin Arasında — Masal Kitabı</title>
-<!-- Sürüm v14 | @gullabs/flipbook-core 3.2.2; MPL-2.0; https://github.com/gul-labs/flipbook -->
+<title>Küçük Prens — Kitap</title>
+<!-- Sürüm v15 | PDF.js + mevcut flipbook-core sayfa çevirme sistemi -->
 <style>
-:root{--ink:#342719;--paper:#ead9b6;--paper2:#f4e8cc;--gold:#b18a50}
+:root{--ink:#342719}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120e;color:#f3e8d3;font-family:Georgia,'Times New Roman',serif}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;background:#17120e url('kitaparkaplan.jpeg') center center / cover no-repeat}
 #stage{flex:1;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
-#book-wrap{width:min(96vw, calc(100dvh * 2.87));aspect-ratio:1120 / 390;height:auto;max-height:100dvh;display:flex;align-items:center;justify-content:center;position:relative;flex:none;box-shadow:none}
+#book-wrap{width:min(96vw, calc(100dvh * 2.87));aspect-ratio:1120 / 390;height:auto;max-height:100dvh;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 #book{width:100%;height:100%;margin:auto}
-#fullscreen{position:fixed;top:12px;right:12px;z-index:1000;border:1px solid #c39a5b;border-radius:20px;padding:9px 13px;background:#33271ccc;color:#f5e7c9;font: bold 12px Arial,sans-serif;letter-spacing:.04em;backdrop-filter:blur(4px)}
-.page{background:transparent;color:var(--ink);overflow:hidden;position:relative}
-
-.page-inner{height:100%;width:100%;position:relative;padding:5.5% 7%;display:flex;flex-direction:column;z-index:1;overflow:hidden;container-type:size;background:url('kitapsayfasi.png') center center / 100% 100% no-repeat}
-.page-number{margin-top:auto;text-align:center;font:1.95cqw Arial,sans-serif;letter-spacing:.2em;color:#8d7048;padding-top:2.1cqw}
-.kicker{font:1.8cqw Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#967342;margin-bottom:2.1cqw}
-h1{font-size:8.2cqw;font-weight:normal;line-height:1.05;margin:0 0 2.7cqw;color:#53391f}
-h2{font-size:4.45cqw;font-weight:normal;margin:0 0 1.8cqw;color:#624326;line-height:1.08}
-p{font-size:2.65cqw;line-height:1.38;margin:0 0 1.45cqw;text-align:left}
-.cover{background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:0}
-
-.cover .page-inner{justify-content:center;text-align:center;padding:12%;background:radial-gradient(ellipse at center,#795a37,#3d2a1b 75%);color:#f2dfb8;border:5px double #b18a50}.cover .page-inner:after{content:"";position:absolute;inset:12px;border:1px solid #c9a66e;pointer-events:none}.illustrated-cover .page-inner{display:block;padding:0;border:0;background:none}.illustrated-cover .page-inner:after{display:none}.illustrated-cover .page-inner img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
-.cover h1{color:#f4dfb7;font-size:8.5cqw;letter-spacing:.06em}
-.cover p{color:#e2c99f;text-align:center;font-size:2.9cqw}
-.ornament{font-size:5.4cqw;color:#c9a66e;margin:3.2cqw 0}
-.story-end{margin-top:auto;text-align:center;color:#987548;font-size:3.2cqw;letter-spacing:.4em}
-.test-image-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
-.test-image-overlay img{display:block;width:auto;height:auto;max-width:88cqh;max-height:88cqw;object-fit:contain;transform:rotate(90deg);flex:none}
-
-
-.illustrated-page .page-inner{padding:0;background:none;display:block;overflow:hidden}
-.illustrated-page .page-inner img{display:block;width:100%;height:100%;object-fit:fill;border:0;margin:0;padding:0;user-select:none;-webkit-user-drag:none}
+#fullscreen{position:fixed;top:12px;right:12px;z-index:1000;border:1px solid #c39a5b;border-radius:20px;padding:9px 13px;background:#33271ccc;color:#f5e7c9;font:bold 12px Arial,sans-serif;letter-spacing:.04em;backdrop-filter:blur(4px)}
+#loading{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#17120e;color:#f3e8d3;font:16px Arial,sans-serif}
+#loading small{display:block;margin-top:12px;color:#c9b99e}
+.page{background:#fff;color:var(--ink);overflow:hidden;position:relative}
+.page-inner{height:100%;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.page-inner img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.page[data-density="hard"]{background:#e9dfca}
+.page[data-density="hard"] .page-inner{background:#e9dfca}
 </style>
 </head>
 <body>
 <div id="app">
  <button id="fullscreen" type="button">⛶ YATAY TAM EKRAN</button>
- <main id="stage"><div id="book-wrap"><div id="book">
-<div class="page cover illustrated-cover" data-density="hard"><div class="page-inner"><img src="kapak.png" alt="İki Şehrin Arasında — ön kapak" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="1.png" alt="İki Şehrin Arasında — 1. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="2.png" alt="İki Şehrin Arasında — 2. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="3.png" alt="İki Şehrin Arasında — 3. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="4.png" alt="İki Şehrin Arasında — 4. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="5.png" alt="İki Şehrin Arasında — 5. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="6.png" alt="İki Şehrin Arasında — 6. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="7.png" alt="İki Şehrin Arasında — 7. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="8.png" alt="İki Şehrin Arasında — 8. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="9.png" alt="İki Şehrin Arasında — 9. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="10.png" alt="İki Şehrin Arasında — 10. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="11.png" alt="İki Şehrin Arasında — 11. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="12.png" alt="İki Şehrin Arasında — 12. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="13.png" alt="İki Şehrin Arasında — 13. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="14.png" alt="İki Şehrin Arasında — 14. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="15.png" alt="İki Şehrin Arasında — 15. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="16.png" alt="İki Şehrin Arasında — 16. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="17.png" alt="İki Şehrin Arasında — 17. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="18.png" alt="İki Şehrin Arasında — 18. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="19.png" alt="İki Şehrin Arasında — 19. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="20.png" alt="İki Şehrin Arasında — 20. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="21.png" alt="İki Şehrin Arasında — 21. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="22.png" alt="İki Şehrin Arasında — 22. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="23.png" alt="İki Şehrin Arasında — 23. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-  <div class="page illustrated-page"><div class="page-inner"><img src="24.png" alt="İki Şehrin Arasında — 24. sayfa" loading="lazy" decoding="async" draggable="false"></div></div>
-
-  <div class="page cover illustrated-cover" data-density="hard"><div class="page-inner"><img src="arkakapak.png" alt="İki Şehrin Arasında — arka kapak" draggable="false"></div></div>
- </div></div></main>
+ <div id="loading">Küçük Prens hazırlanıyor…<small>Sayfalar kitaba dönüştürülüyor.</small></div>
+ <main id="stage"><div id="book-wrap"><div id="book"></div></div></main>
 </div>
 <script type="module">
 import { PageFlip } from "https://esm.run/@gullabs/flipbook-core@3.2.2";
+import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
 
+const loading=document.getElementById('loading');
 const fullBtn=document.getElementById('fullscreen');
 fullBtn.addEventListener('click',async()=>{
  try{
-  if(!document.fullscreenElement && document.documentElement.requestFullscreen){
-   await document.documentElement.requestFullscreen();
-  }
+  if(!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
  }catch(e){}
- try{
-  if(screen.orientation && screen.orientation.lock){
-   await screen.orientation.lock('landscape');
-  }
- }catch(e){}
+ try{if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');}catch(e){}
 });
 
-let flip;
-function startBook(){
- const root=document.getElementById('book');
- try{
-  flip=new PageFlip(root,{
-   width:560,
-   height:390,
-   sizing:'responsive',
-   minWidth:260,
-   maxWidth:1400,
-   minHeight:190,
-   maxHeight:1000,
-   drawShadow:true,
-   flippingTime:850,
-   usePortrait:false,
-   initialPage:0,
-   autoSize:true,
-   maxShadowOpacity:.45,
-   hardCovers:true,
-   allowTouchScroll:false,
-   swipeDistance:25,
-   pointerInput:['mouse','touch','pen'],
-   foldCornerOnHover:true,
-   flipOnClick:'anywhere',
-   pageBackground:'transparent'
-  });
-  flip.loadFromHTML(document.querySelectorAll('.page'));
- }catch(error){
-  console.error('Kitap motoru başlatılamadı:',error);
+function makePage(dataUrl,index,total){
+ const page=document.createElement('div');
+ page.className='page';
+ if(index===0 || index===total-1) page.dataset.density='hard';
+ const inner=document.createElement('div');
+ inner.className='page-inner';
+ const img=document.createElement('img');
+ img.src=dataUrl;
+ img.alt='Küçük Prens — '+(index+1)+'. sayfa';
+ img.draggable=false;
+ inner.appendChild(img);
+ page.appendChild(inner);
+ return page;
+}
 
+async function startBook(){
+ try{
+  const pdf=await pdfjsLib.getDocument({url:'kucuk_prens.pdf'}).promise;
+  const pages=[];
+  for(let i=1;i<=pdf.numPages;i++){
+   loading.innerHTML='Küçük Prens hazırlanıyor…<small>'+i+' / '+pdf.numPages+' sayfa işlendi</small>';
+   const page=await pdf.getPage(i);
+   const base=page.getViewport({scale:1});
+   const scale=Math.min(2.2,1500/base.width,1100/base.height);
+   const viewport=page.getViewport({scale});
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.ceil(viewport.width);
+   canvas.height=Math.ceil(viewport.height);
+   const ctx=canvas.getContext('2d',{alpha:false});
+   ctx.fillStyle='#ffffff';
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   await page.render({canvasContext:ctx,viewport}).promise;
+   pages.push(canvas.toDataURL('image/jpeg',0.92));
+   canvas.width=1;canvas.height=1;
+   page.cleanup();
+  }
+
+  const root=document.getElementById('book');
+  const fragment=document.createDocumentFragment();
+  pages.forEach((src,index)=>fragment.appendChild(makePage(src,index,pages.length)));
+  root.appendChild(fragment);
+
+  const flip=new PageFlip(root,{
+   width:560,height:390,sizing:'responsive',minWidth:260,maxWidth:1400,
+   minHeight:190,maxHeight:1000,drawShadow:true,flippingTime:850,
+   usePortrait:false,initialPage:0,autoSize:true,maxShadowOpacity:.45,
+   hardCovers:true,allowTouchScroll:false,swipeDistance:25,
+   pointerInput:['mouse','touch','pen'],foldCornerOnHover:true,
+   flipOnClick:'anywhere',pageBackground:'transparent'
+  });
+  flip.loadFromHTML(root.querySelectorAll('.page'));
+  loading.style.display='none';
+  document.addEventListener('keydown',event=>{
+   if(flip.isAnimating())return;
+   if(event.key==='ArrowRight')flip.flipNext();
+   if(event.key==='ArrowLeft')flip.flipPrev();
+  });
+ }catch(error){
+  console.error('PDF kitap yüklenemedi:',error);
+  loading.textContent='Kitap yüklenemedi. Sayfayı yenileyip tekrar deneyebilirsin.';
  }
 }
-window.addEventListener('load',()=>{requestAnimationFrame(startBook);},{once:true});
-document.addEventListener('keydown',event=>{
- if(!flip || flip.isAnimating())return;
- if(event.key==='ArrowRight')flip.flipNext();
- if(event.key==='ArrowLeft')flip.flipPrev();
-
-});
+startBook();
 </script>
 </body>
 </html>
