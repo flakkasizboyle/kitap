@@ -116,12 +116,11 @@ async function startBook(){
   root.appendChild(fragment);
 
   const flip=new PageFlip(root,{
-   width:560,height:780,sizing:'stretch',minWidth:240,maxWidth:1200,
-   minHeight:335,maxHeight:1800,drawShadow:true,flippingTime:850,
-   usePortrait:true,showCover:true,initialPage:0,autoSize:true,maxShadowOpacity:.42,
-   hardCovers:true,allowTouchScroll:false,swipeDistance:24,
-   pointerInput:['mouse','touch','pen'],foldCornerOnHover:false,
-   flipOnClick:false,pageBackground:'transparent'
+   width:560,height:780,size:'stretch',
+   minWidth:240,maxWidth:1200,minHeight:335,maxHeight:1800,
+   drawShadow:true,flippingTime:850,usePortrait:true,
+   startPage:0,autoSize:true,maxShadowOpacity:.42,
+   showCover:true,pageBackground:'#ffffff'
   });
   flip.loadFromHTML(root.querySelectorAll('.page'));
   loading.style.display='none';
